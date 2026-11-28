@@ -1,4 +1,4 @@
-name: test_RRDBCond_x4_18feat-3block-9grow_20000iter
+name: test_RRDBCond_x4_24feat-4block-10grow_50000iter
 suffix: ~  # add suffix to saved images
 model_type: RRDBCondModel
 scale: 4
@@ -77,10 +77,16 @@ datasets:
 network_g:
   type: RRDBNetCond
   num_in_ch: 3
-  num_feat: 18
-  num_block: 3
-  num_grow_ch: 9
+  num_feat: 24
+  num_block: 4
+  num_grow_ch: 10
   num_out_ch: 3
+  # num_in_ch: 3
+  # num_feat: 18
+  # num_block: 3
+  # num_grow_ch: 9
+  # num_out_ch: 3
+
   # upscale: 4
   # degradation_dim: 4
   # embed_dim: 32
@@ -92,7 +98,7 @@ network_g:
 
 # path
 path:
-  pretrain_network_g: experiments/RRDBCond_finetune_fullmodel_20000_iters/models/net_g_latest.pth
+  pretrain_network_g: experiments/RRDBCond_finetune_fullmodel_4x-24feat-4block-10grow/models/net_g_latest.pth
   strict_load_g: false
   param_key_g: params
 

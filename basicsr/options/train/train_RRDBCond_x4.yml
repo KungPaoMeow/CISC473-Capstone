@@ -1,5 +1,5 @@
 # general settings
-name: RRDBCond_finetune_fullmodel
+name: RRDBCond_finetune_fullmodel_4x-24feat-4block-10grow
 model_type: RRDBCondModel
 scale: 4
 num_gpu: 1  # set num_gpu: 0 for cpu mode
@@ -21,7 +21,7 @@ datasets:
       blur_range: [0.2, 1.5]
       noise_range: [0, 10]
       jpeg_range: [60, 100]
-      skip: 0.1
+      skip: 0.3
 
       use_hflip: true
       use_rot: true
@@ -68,14 +68,15 @@ datasets:
 network_g:
   type: RRDBNetCond
   num_in_ch: 3
-  num_feat: 18
-  num_block: 3
-  num_grow_ch: 9
+  num_feat: 24
+  num_block: 4
+  num_grow_ch: 10
   num_out_ch: 3
 
 # path
 path:
-  pretrain_network_g: models/rrdb-200-4x-18feat-3block-9grow-3xpixel-1xlpips-50xfft-freqDegradationHead.pth
+  # pretrain_network_g: models/rrdb-200-4x-18feat-3block-9grow-3xpixel-1xlpips-50xfft-freqDegradationHead.pth
+  pretrain_network_g: models/rrdb-200-4x-24feat-4block-10grow-3xpixel-1xlpips-50xfft-freqDegradationHead.pth
   param_key_g: ~
   strict_load_g: false
 
@@ -94,7 +95,7 @@ train:
     eta_min: !!float 1e-7
 
 
-  total_iter: 5000
+  total_iter: 50000
   warmup_iter: -1  # no warm up
 
   # # losses
