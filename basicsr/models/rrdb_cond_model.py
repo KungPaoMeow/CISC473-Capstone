@@ -3,6 +3,7 @@ from collections import OrderedDict
 import torch
 from torch import nn
 from basicsr.models.sr_model import SRModel
+from basicsr.utils import get_root_logger
 from basicsr.utils.registry import MODEL_REGISTRY
 import lpips
 from src.utils.metrics import loss_fn_fft
@@ -84,7 +85,8 @@ class RRDBCondModel(SRModel):
                     if isinstance(layer, (nn.Conv2d, nn.Linear)):
                         grad = layer.weight.grad
 
-                        print(
+                        logger = get_root_logger()
+                        logger.info(
                             f"Iteration {current_iter}, "
                             f"{module_name}.{name}: "
                             f"weight={layer.weight.abs().mean().item():.6f}, "
