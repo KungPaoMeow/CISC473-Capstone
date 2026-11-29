@@ -5,6 +5,7 @@ scale: 4
 crop_border: ~  # crop border when evaluation. If None, crop the scale pixels
 num_gpu: 1  # set num_gpu: 0 for cpu mode
 manual_seed: 0
+use_degradation_model: false
 
 datasets:
   # train:
@@ -66,7 +67,7 @@ datasets:
     skip: 0
     fix_seed: true
 
-  test_3:
+  test_4:
     name: Set5
     type: PairedImageDataset
     dataroot_gt: ./datasets/Set5/GTmod4
@@ -74,7 +75,7 @@ datasets:
     io_backend:
       type: disk
 
-  test_4:
+  test_5:
     name: Set14
     type: PairedImageDataset
     dataroot_gt: ./datasets/Set14/GTmod4
@@ -109,7 +110,7 @@ network_g:
 
 # path
 path:
-  pretrain_network_g: basicsr/net_g_latest_no_conditioning.pth
+  pretrain_network_g: models/BSRNCond_3_deg_params_80000.pth
   strict_load_g: false
   param_key_g: params
 

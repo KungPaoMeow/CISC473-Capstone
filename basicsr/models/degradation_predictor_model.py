@@ -47,7 +47,7 @@ class DegradationPredictorModel(BaseModel):
             [
                 pred[:, 0] / 1.5,
                 pred[:, 1] / 10.0,
-                (pred[:, 2] - 20.0) / 80.0,
+                (pred[:, 2] - 60.0) / 40.0,
             ],
             dim=1,
         )
@@ -56,7 +56,7 @@ class DegradationPredictorModel(BaseModel):
             [
                 self.degradation[:, 0] / 1.5,
                 self.degradation[:, 1] / 10.0,
-                (self.degradation[:, 2] - 20.0) / 80.0,
+                (self.degradation[:, 2] - 60.0) / 40.0,
             ],
             dim=1,
         )
@@ -85,7 +85,8 @@ class DegradationPredictorModel(BaseModel):
     def nondist_validation(self, dataloader, current_iter, tb_logger, save_img):
         self.net_d.eval()
 
-        total_mae = torch.zeros(3, device=self.device)
+        total_mae_raw = torch.zeros(3, device=self.device)
+        total_mae_norm = torch.zeros(3, device=self.device)
         total_samples = 0
 
         with torch.no_grad():
@@ -94,25 +95,53 @@ class DegradationPredictorModel(BaseModel):
                 target = data["degradation"].to(self.device)
 
                 pred = self.net_d(lq)
+                pred_norm = torch.stack(
+                    [
+                        pred[:, 0] / 1.5,
+                        pred[:, 1] / 10.0,
+                        (pred[:, 2] - 60.0) / 40.0,
+                    ],
+                    dim=1,
+                )
+
+                target_norm = torch.stack(
+                    [
+                        target[:, 0] / 1.5,
+                        target[:, 1] / 10.0,
+                        (target[:, 2] - 60.0) / 40.0,
+                    ],
+                    dim=1,
+                )
 
                 batch_size = lq.size(0)
 
-                total_mae += torch.abs(pred - target).mean(dim=0) * batch_size
+                total_mae_raw += torch.abs(pred - target).sum(dim=0)
+                total_mae_norm += torch.abs(pred_norm - target_norm).sum(dim=0)
                 total_samples += batch_size
 
-        total_mae /= total_samples
+        if total_samples > 0:
+            total_mae_raw /= total_samples
+            total_mae_norm /= total_samples
 
         self.net_d.train()
 
         self.log_dict = {
-            "val_mae_blur": total_mae[0],
-            "val_mae_noise": total_mae[1],
-            "val_mae_jpeg": total_mae[2],
+            "val_mae_blur": total_mae_raw[0],
+            "val_mae_noise": total_mae_raw[1],
+            "val_mae_jpeg": total_mae_raw[2],
+            "val_mae_blur_norm": total_mae_norm[0],
+            "val_mae_noise_norm": total_mae_norm[1],
+            "val_mae_jpeg_norm": total_mae_norm[2],
         }
 
         print(
-            f"[Validation] Iteration {current_iter}: "
-            f"Blur MAE: {total_mae[0].item():.6f}, "
-            f"Noise MAE: {total_mae[1].item():.6f}, "
-            f"JPEG MAE: {total_mae[2].item():.6f}"
+            f"[Validation] Iteration {current_iter}:\n"
+            f"  Raw MAE:        "
+            f"Blur={total_mae_raw[0].item():.6f}, "
+            f"Noise={total_mae_raw[1].item():.6f}, "
+            f"JPEG={total_mae_raw[2].item():.6f}\n"
+            f"  Normalized MAE: "
+            f"Blur={total_mae_norm[0].item():.6f}, "
+            f"Noise={total_mae_norm[1].item():.6f}, "
+            f"JPEG={total_mae_norm[2].item():.6f}"
         )
