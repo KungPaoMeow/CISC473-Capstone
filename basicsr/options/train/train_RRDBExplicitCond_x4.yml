@@ -2,7 +2,7 @@
 name: RRDBExplicitCond_finetune_fullmodel_4x-24feat-4block-10grow
 model_type: RRDBExplicitCondModel
 scale: 4
-num_gpu: 1  # set num_gpu: 0 for cpu mode
+num_gpu: 2  # set num_gpu: 0 for cpu mode
 manual_seed: 0
 
 # dataset and data loader settings
@@ -28,7 +28,7 @@ datasets:
 
       use_shuffle: true
       num_worker_per_gpu: 3
-      batch_size_per_gpu: 16
+      batch_size_per_gpu: 8   # halved with 2 GPU
       dataset_enlarge_ratio: 100
       prefetch_mode: ~
 #   train:
@@ -76,8 +76,10 @@ network_g:
 # path
 path:
   # pretrain_network_g: models/rrdb-200-4x-18feat-3block-9grow-3xpixel-1xlpips-50xfft-freqDegradationHead.pth
-  pretrain_network_g: ~
-  param_key_g: ~
+  # pretrain_network_g: ~
+  resume_state: RRDBExplicitCond_finetune_fullmodel_4x-24feat-4block-10grow/training_states/150000.state
+  # param_key_g: ~
+  # param_key_g: params
   strict_load_g: false
 
 # training settings
@@ -95,7 +97,7 @@ train:
     eta_min: !!float 1e-7
 
 
-  total_iter: 75000
+  total_iter: 250000
   warmup_iter: -1  # no warm up
 
 # validation settings

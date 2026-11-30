@@ -163,6 +163,17 @@ class RRDBNetExplicitCond(nn.Module):
                 f"{correction.std().item() / (out.std().item() + 1e-8):.3f}"
             )
 
+            rrdb_flat = out.detach().float().flatten()
+            corr_flat = correction.detach().float().flatten()
+
+            correlation = torch.corrcoef(
+                torch.stack([rrdb_flat, corr_flat])
+            )[0, 1]
+
+            logger.info(
+                f"RRDB-Correction correlation: {correlation.item():.5f}"
+            )
+
         return out + 0.2 * correction
 
     def calculate_num_params(self):
