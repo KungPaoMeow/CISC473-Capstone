@@ -108,7 +108,7 @@ train:
     eta_min: !!float 1e-7
 
 
-  total_iter: 45000
+  total_iter: 80000
   warmup_iter: -1  # no warm up
 
   # losses
