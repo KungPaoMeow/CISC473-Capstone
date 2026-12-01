@@ -16,6 +16,17 @@ class DegradationPredictorModel(BaseModel):
 
         self.print_network(self.net_d)
 
+        # load pretrained models
+        load_path = self.opt["path"].get("pretrain_network_d", None)
+        if load_path is not None:
+            param_key = self.opt["path"].get("param_key_d", "params")
+            self.load_network(
+                self.net_d,
+                load_path,
+                self.opt["path"].get("strict_load_d", True),
+                param_key,
+            )
+
         if self.is_train:
             self.init_training_settings()
 

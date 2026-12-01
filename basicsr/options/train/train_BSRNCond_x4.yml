@@ -1,10 +1,10 @@
 # general settings
-name: BSRNCOND_3_DEG_PARAMS
+name: BSRNCOND_3_DEG_PARAMS_80000
 model_type: BSRNCondModel
 scale: 4
 num_gpu: 1  # set num_gpu: 0 for cpu mode
 manual_seed: 0
-use_degradation_model: true
+use_degradation_model: false
 
 # dataset and data loader settings
 datasets:
@@ -83,10 +83,10 @@ network_d:
 
 # path
 path:
-  pretrain_network_g: basicsr/net_g_BSRN_x4.pth
+  pretrain_network_g: models/BSRNCond_3_deg_params_80000.pth
   param_key_g: params
   strict_load_g: false
-  pretrain_network_d: models/degradation_predictor_latest.pth
+  # pretrain_network_d: models/degradation_predictor_latest.pth
 
 # training settings
 train:
@@ -108,7 +108,7 @@ train:
     eta_min: !!float 1e-7
 
 
-  total_iter: 80000
+  total_iter: 45000
   warmup_iter: -1  # no warm up
 
   # losses
