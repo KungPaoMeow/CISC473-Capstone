@@ -222,7 +222,6 @@ __marimo__/
 # Project-related stuff
 inputs/
 datasets/
-/models/
 experiments/
 tb_logger/
 /results/
