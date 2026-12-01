@@ -83,7 +83,7 @@ network_d:
 
 # path
 path:
-  pretrain_network_g: models/BSRNCond_3_deg_params_80000.pth
+  pretrain_network_g: basicsr/net_g_BSRN_x4.pth
   param_key_g: params
   strict_load_g: false
   # pretrain_network_d: models/degradation_predictor_latest.pth
