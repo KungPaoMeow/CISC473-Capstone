@@ -1,4 +1,4 @@
-name: test_RRDBExplicitCond_x4_24feat-4block-10grow_75000iter
+name: test_RRDBExplicitCond_x4_24feat-4block-10grow_250000iter
 suffix: ~  # add suffix to saved images
 model_type: RRDBExplicitCondModel
 scale: 4
@@ -104,7 +104,7 @@ network_g:
 
 # path
 path:
-  pretrain_network_g: experiments/RRDBExplicitCond_finetune_fullmodel_4x-24feat-4block-10grow/models/net_g_latest.pth
+  pretrain_network_g: final/models/RRDBExplicitCond_finetune_fullmodel_4x-24feat-4block-10grow/models/net_g_250000.pth
   strict_load_g: false
   param_key_g: params
 
