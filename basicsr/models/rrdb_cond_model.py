@@ -24,7 +24,7 @@ class RRDBCondModel(SRModel):
                 torch.div(degradation[:, 0], 1.5),
                 torch.div(degradation[:, 1], 10),
                 torch.div((torch.sub(degradation[:, 2], 60)), 40),
-                torch.div(degradation[:, 3], 4),
+                # torch.div(degradation[:, 3], 4),
             ],
             1,
         )

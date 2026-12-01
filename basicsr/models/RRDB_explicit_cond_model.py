@@ -56,10 +56,25 @@ class RRDBExplicitCondModel(SRModel):
         loss_combined.backward()
         self.optimizer_g.step()
 
-
+        net_g = self.get_bare_model(self.net_g)
         if current_iter % 100 == 0:
+            for module_name in (["conv_first", "body", "conv_body", "conv_up1", "conv_hr", "conv_last"]):
+                module = getattr(net_g, module_name)
+
+                for name, layer in module.named_modules():
+                    if isinstance(layer, (nn.Conv2d, nn.Linear)):
+                        grad = layer.weight.grad
+
+                        logger = get_root_logger()
+                        logger.info(
+                            f"Iteration {current_iter}, "
+                            f"{module_name}.{name}: "
+                            f"weight={layer.weight.abs().mean().item():.6f}, "
+                            f"grad={grad.abs().mean().item() if grad is not None else 0:.8f}"
+                        )
+
             for module_name in (["frequency_head"]):
-                module = getattr(self.net_g, module_name)
+                module = getattr(net_g, module_name)
 
                 for name, layer in module.named_modules():
                     if isinstance(layer, (nn.Conv2d, nn.Linear)):
@@ -113,7 +128,8 @@ class RRDBExplicitCondModel(SRModel):
         reconstruction_params = []
         backbone_params = []
 
-        for name, param in self.net_g.named_parameters():
+        net_g = self.get_bare_model(self.net_g)
+        for name, param in net_g.named_parameters():
             if not param.requires_grad:
                 continue
 
