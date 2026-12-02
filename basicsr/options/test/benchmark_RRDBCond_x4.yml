@@ -36,6 +36,7 @@ datasets:
     noise_range: [0, 10]
     jpeg_range: [60, 95]
     gt_size: 228
+    fix_seed: true
   test_2: # the 2st test dataset
     name: Set14Random
     type: SyntheticDegradationDataset
@@ -47,6 +48,7 @@ datasets:
     noise_range: [0, 10]
     jpeg_range: [60, 95]
     gt_size: 228
+    fix_seed: true
 
   test_3:
     name: Set5
