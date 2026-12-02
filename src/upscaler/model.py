@@ -23,6 +23,7 @@ class UpscaleModel(nn.Module):
         cond_dim=3,
         cond_hidden=64,
         base="bilinear",
+        arch="fsrcnn",
     ):
         super().__init__()
         assert base in ("bilinear", "bicubic"), base
