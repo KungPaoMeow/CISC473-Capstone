@@ -96,7 +96,7 @@ network_d:
 
 # path
 path:
-  pretrain_network_d: models/degradation_predictor_latest.pth
+  pretrain_network_d: final/models/degradation_predictor_latest.pth
   strict_load_d: true
   param_key_d: params
 

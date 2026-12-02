@@ -69,7 +69,7 @@ datasets:
   test_5:
     name: Urban100Random
     type: SyntheticDegradationDataset
-    dataroot_gt: ./datasets/urban100/GTmod4
+    dataroot_gt: ./datasets/Urban100/GTmod4
     # dataroot_lq: ./datasets/Set14/LRbicx4
     io_backend:
       type: disk

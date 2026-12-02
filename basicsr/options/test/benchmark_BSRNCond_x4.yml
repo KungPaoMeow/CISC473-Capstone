@@ -110,7 +110,7 @@ network_g:
 
 # path
 path:
-  pretrain_network_g: models/BSRNCond_80000.pth
+  pretrain_network_g: final/models/BSRNCond_80000.pth
   strict_load_g: false
   param_key_g: params
 
